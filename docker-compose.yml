@@ -1,0 +1,20 @@
+services:
+  backup-worker:
+    build: .
+    container_name: auto-backup
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - /tmp/backup_test_src:/data/sources:ro
+      - ./logs:/app/logs
+      - ./backups:/app/backups
+      - ./backup_pub.asc:/app/backup_pub.asc:ro
+    environment:
+      - BACKUP_SOURCES=/data/sources
+      - BACKUP_DEST_DIR=/app/backups
+      - LOG_DIR=/app/logs
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'

@@ -1,0 +1,6 @@
+.env
+logs/
+*.gpg
+backups/
+*.asc
+*.sha256

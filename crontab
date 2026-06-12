@@ -1,0 +1,3 @@
+# Формат: minute hour day month weekday command
+# Запускать каждый день в 02:00 по времени контейнера
+0 2 * * * /app/backup.sh >> /app/logs/cron_backup.log 2>&1
